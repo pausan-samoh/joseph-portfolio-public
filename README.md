@@ -1,10 +1,10 @@
 # Joseph: King of Dreams
 
-A Laravel portfolio demo of a theatre website with an interactive seat map. It includes a bilingual club timeline, a character guide, four seating sections, and a sample SQLite dataset. You can select available seats in the browser to preview the interaction.
+เว็บไซต์ละครเวทีฉบับสาธิตสำหรับพอร์ตโฟลิโอ พัฒนาด้วย Laravel มีหน้าประวัติชมรมและหน้าแนะนำตัวละครที่สลับภาษาไทยและอังกฤษได้ รวมถึงผังที่นั่งแบบโต้ตอบ 4 โซน ผู้เข้าชมสามารถลองเลือกที่นั่งที่ว่างจากข้อมูลตัวอย่างใน SQLite ได้
 
-## Run locally
+## วิธีรันบนเครื่อง
 
-Requires PHP 8.2 or later with PDO SQLite and Composer. Run these commands from this repository.
+ต้องมี PHP 8.2 ขึ้นไป พร้อมส่วนขยาย PDO SQLite และ Composer เปิดเทอร์มินัลที่โฟลเดอร์หลักของโปรเจกต์ แล้วรันคำสั่งตามลำดับ
 
 ```sh
 composer install
@@ -15,17 +15,17 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Open `http://127.0.0.1:8000`. From the home page, open the seat map, choose zone E or F, and select either the VIP or Standard section.
+เปิด `http://127.0.0.1:8000` จากหน้าแรกไปที่ผังที่นั่ง เลือกพื้นที่ E หรือ F แล้วเลือกโซน VIP หรือ Standard เพื่อลองเลือกที่นั่ง
 
-## Code tour
+## จุดเริ่มต้นสำหรับอ่านโค้ด
 
-| Location | What to review |
+| พาธ | สิ่งที่ดูได้ |
 | --- | --- |
-| `routes/web.php` | Page routes and named seat section routes |
-| `app/Http/Controllers/SeatController.php` | Laravel controller methods that load the pages and read the seat data |
-| `resources/views/` | Blade templates, language controls, seat map interactions, and available and sold states |
-| `database/` | Seat schema and repeatable demo data for both zones |
+| `routes/web.php` | เส้นทางของแต่ละหน้าและชื่อเส้นทางของโซนที่นั่ง |
+| `app/Http/Controllers/SeatController.php` | ตัวควบคุมที่โหลดหน้าเว็บและดึงข้อมูลที่นั่ง |
+| `resources/views/` | เทมเพลต Blade ปุ่มสลับภาษา การโต้ตอบกับผังที่นั่ง และการแสดงสถานะว่างหรือขายแล้ว |
+| `database/` | โครงสร้างตารางที่นั่งและโค้ดสร้างข้อมูลตัวอย่างที่รันซ้ำได้ |
 
-Run the framework tests with `php artisan test`.
+รันชุดทดสอบด้วย `php artisan test`
 
-This demo uses sample seat availability and CSS styling. Seat selection is a browser preview with no saved reservations or payment flow. The original theatre website was built for the English Drama Club at Walailak University.
+ฉบับนี้ใช้ข้อมูลที่นั่งจำลองและตกแต่งหน้าด้วย CSS การเลือกที่นั่งจะแสดงผลในเบราว์เซอร์เท่านั้น โดยไม่มีการบันทึกการจองหรือชำระเงิน เว็บไซต์ต้นฉบับพัฒนาขึ้นสำหรับชมรมละครเวทีภาษาอังกฤษ มหาวิทยาลัยวลัยลักษณ์
